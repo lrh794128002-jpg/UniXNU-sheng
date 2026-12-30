@@ -189,8 +189,8 @@ jobs:
         id: build-cache
         uses: actions/cache/restore@v4
         with:
-          key: sheng-macos27-nativemetal-v2-${{ inputs.page_size }}-${{ runner.os }}-${{ github.run_id }}
-          restore-keys: sheng-macos27-nativemetal-v2-${{ inputs.page_size }}-${{ runner.os }}-
+          key: sheng-macos27-nativemetal-v3-${{ inputs.page_size }}-d${{ inputs.data_size_gib }}-${{ runner.os }}-${{ github.run_id }}
+          restore-keys: sheng-macos27-nativemetal-v3-${{ inputs.page_size }}-d${{ inputs.data_size_gib }}-${{ runner.os }}-
           path: |
             UniXNU/out/feeds
             NativeMetal/target
@@ -343,7 +343,7 @@ jobs:
         if: always() && steps.build-images.outcome == 'success' && steps.build-cache.outputs.cache-hit != 'true'
         uses: actions/cache/save@v4
         with:
-          key: sheng-macos27-nativemetal-v2-${{ inputs.page_size }}-${{ runner.os }}-${{ github.run_id }}
+          key: sheng-macos27-nativemetal-v3-${{ inputs.page_size }}-d${{ inputs.data_size_gib }}-${{ runner.os }}-${{ github.run_id }}
           path: |
             UniXNU/out/feeds
             NativeMetal/target
