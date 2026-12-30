@@ -33,6 +33,10 @@ on:
         description: Kernel cache to export
         type: string
         default: ""
+      data_size_gib:
+        description: Optional Data partition size in GiB (overrides the profile default)
+        type: string
+        default: ""
 
 permissions:
   contents: read
@@ -265,6 +269,7 @@ jobs:
         env:
           DEFCONFIG: ${{ steps.refs.outputs.defconfig }}
           UNIXNU_ROOT: ${{ github.workspace }}/UniXNU
+          UNIXNU_DATA_GIB: ${{ inputs.data_size_gib }}
         run: |
           ./unixnu defconfig "$DEFCONFIG" -D ../device --os macos-27
           ./unixnu fetch --os macos-27
