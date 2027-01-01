@@ -11,8 +11,9 @@ jobs:
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y -qq gcc-aarch64-linux-gnu
-          curl -fsSL -o f2fs-shrink.c https://raw.githubusercontent.com/UniXNU/UniXNU/main/scripts/dual_sys/f2fs-shrink.c
+          curl -fsSL -o f2fs-shrink.c https://raw.githubusercontent.com/lrh794128002-jpg/UniXNU-sheng/main/scripts/f2fs-shrink-patched.c
           aarch64-linux-gnu-gcc -static -O2 -Wall -Wextra -Werror f2fs-shrink.c -o f2fs-shrink
+          sha256sum f2fs-shrink
           file f2fs-shrink
       - uses: actions/upload-artifact@v4
         with:
